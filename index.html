@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chota Sahukaar – Wealth, Simplified.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium financial management tools for students, professionals, and business owners. Master your money with Chota Sahukaar.">
+  
+  <!-- OpenGraph / Social Meta -->
+  <meta property="og:title" content="Chota Sahukaar – Wealth, Simplified.">
+  <meta property="og:description" content="Master your money with premium tools and clear insights. Chota Sahukaar helps you plan budgets, track savings, and build your future.">
+  <meta property="og:image" content="assets/images/premium_wealth_hero.png">
+  <meta property="og:url" content="https://chotasahukaar.com">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Resource Hints -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://chotasahukaar.com/#website",
+        "url": "https://chotasahukaar.com",
+        "name": "Chota Sahukaar",
+        "description": "Premium financial management and literacy portal."
+      },
+      {
+        "@type": "Organization",
+        "name": "Chota Sahukaar",
+        "url": "https://chotasahukaar.com",
+        "logo": "https://chotasahukaar.com/assets/images/logo.png"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Wealth Management Suite",
+        "operatingSystem": "Web",
+        "applicationCategory": "FinanceApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js for Premium 3D Visuals -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <!-- GSAP for High-End Motion (Codrops Standard) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Anime.js for High-Fidelity UX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+  <!-- Tailwind & DaisyUI (Modernized) -->
+  <link rel="stylesheet" href="src/styles/main.css">
+  
+  <!-- Global Core -->
+  <link rel="manifest" href="manifest.json">
+  <script src="assets/js/common.js" defer></script>
+  <script src="src/scripts/main.js" defer></script>
+  <script src="assets/js/particles.js" defer></script>
+  <script src="assets/js/liquid_hero.js" defer></script>
+  <script src="assets/js/supabase.js" defer></script>
+  <script src="assets/js/toolchain.js" defer></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sovereign.css">
+  <link rel="stylesheet" href="assets/css/intelligence.css">
+  <link rel="stylesheet" href="assets/css/vibe.css">
+</head>
+
+<body class="loading">
+
+<!-- Splash Loader -->
+<div id="splash-loader" class="splash-loader">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <img src="assets/images/logo.png" alt="Logo">
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-text">Initializing Wealth Engine...</div>
+  </div>
+</div>
+
+<script>
+  // Safety timeout: ensure loader hides even if CDNs fail, are blocked, or throw errors
+  setTimeout(function() {
+    var loader = document.getElementById('splash-loader');
+    if (loader && loader.style.visibility !== 'hidden') {
+      console.warn('Splash loader fallback timeout triggered. Removing loading states.');
+      loader.style.opacity = '0';
+      setTimeout(function() {
+        loader.style.visibility = 'hidden';
+        document.body.classList.remove('loading');
+        // Trigger hero reveal if defined
+        if (typeof startHeroSequence === 'function') {
+          startHeroSequence();
+        }
+      }, 500);
+    }
+  }, 4000);
+</script>
+
+<!-- Sovereign Particle Background -->
+<div id="particle-canvas-container" class="particle-bg"></div>
+
+<!-- LIVE TICKER -->
+<div class="bg-primary/10 py-1 overflow-hidden border-b border-primary/5">
+  <div class="flex gap-8 whitespace-nowrap animate-marquee text-[10px] font-bold tracking-widest text-primary/70 uppercase">
+    <span>Initializing Wealth Stream...</span>
+    <span>Market Intelligence Active...</span>
+    <span>Sovereign Nodes Online...</span>
+    <span>Growth Sahukaar Enabled...</span>
+  </div>
+</div>
+
+<!-- MODERN HEADER -->
+<header class="navbar bg-base-100/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10 px-4 lg:px-8">
+  <div class="navbar-start">
+    <div class="dropdown lg:hidden">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle text-primary">
+        <i data-lucide="menu"></i>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-xl bg-base-200 rounded-box w-52 border border-primary/10">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/tools.html">Tools</a></li>
+        <li><a href="pages/savings.html">Savings</a></li>
+        <li><a href="pages/roadmap.html">Roadmap</a></li>
+        <li><a href="pages/design-system.html">Design System</a></li>
+        <li><a href="pages/about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+      <img src="assets/images/logo.png" alt="Chota Sahukaar" class="w-10 h-10 object-contain">
+      <span class="text-xl font-bold tracking-tight text-primary hidden sm:inline-block">Chota Sahukaar</span>
+    </div>
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1 gap-2">
+      <li><a href="index.html" class="text-primary font-bold">Home</a></li>
+      <li><a href="pages/tools.html" class="hover:text-primary transition-colors">Tools</a></li>
+      <li><a href="pages/savings.html" class="hover:text-primary transition-colors">Savings</a></li>
+      <li><a href="pages/roadmap.html" class="hover:text-primary transition-colors">Roadmap</a></li>
+      <li><a href="pages/design-system.html" class="hover:text-primary transition-colors">Design System</a></li>
+      <li><a href="pages/about.html" class="hover:text-primary transition-colors">About</a></li>
+    </ul>
+  </div>
+
+  <div class="navbar-end gap-4">
+    <div class="hidden sm:flex items-center gap-3">
+      <div class="avatar placeholder" title="Certified Wealth Strategist">
+        <div class="bg-primary text-neutral-900 w-10 rounded-full border-2 border-primary/20 ring ring-primary ring-offset-base-100 ring-offset-2">
+          <span class="text-xs font-black">CS</span>
+        </div>
+      </div>
+    </div>
+    <a href="pages/login.html" class="btn btn-primary shadow-lg shadow-primary/20 rounded-full">
+      Get Started <i data-lucide="arrow-right" class="w-4"></i>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- MODERN HERO -->
+  <section class="hero min-h-[85vh] bg-base-100 relative overflow-hidden">
+    <!-- Decorative Mesh Background -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 blur-[120px] rounded-full animate-pulse" style="animation-delay: 2s"></div>
+    </div>
+
+    <div class="hero-content flex-col lg:flex-row-reverse gap-12 lg:gap-24 max-w-7xl z-10">
+      <div class="relative group w-full max-w-md">
+        <div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full group-hover:bg-primary/30 transition-all duration-700 opacity-50"></div>
+        <div class="relative clip-bevel overflow-hidden shadow-2xl border border-primary/10 bg-neutral/50">
+          <img src="assets/images/hero-visual.png" alt="Sovereign Intelligence" class="w-full h-auto object-cover floating" onerror="this.src='https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=1000'">
+        </div>
+        <!-- Floating Stat Badges -->
+        <div class="absolute -bottom-6 -left-6 glass p-4 rounded-xl shadow-xl border border-white/10 hidden md:block">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+              <i data-lucide="trending-up" class="w-5"></i>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase font-bold text-white/50">Market Status</div>
+              <div class="text-sm font-bold text-secondary">BULLISH (+2.4%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-6 tracking-wider">
+          <span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+          SOVEREIGN WEALTH ENGINE v1.2
+        </div>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-none mb-8">
+          Navigate Your <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary italic">Financial Destiny</span>
+        </h1>
+        <p class="text-lg md:text-xl text-base-content/70 max-w-xl mb-12 mx-auto lg:mx-0 leading-relaxed">
+          The modern Sahukaar for the digital age. We combine centuries of financial wisdom with <span class="text-secondary font-bold">Ruflo Gemini</span> to guide your growth.
+        </p>
+        <div class="flex flex-wrap justify-center lg:justify-start gap-6">
+          <a href="pages/tools.html" class="btn btn-primary btn-lg shadow-2xl shadow-primary/40 px-10 rounded-full h-16 text-lg">
+            Explore Tools <i data-lucide="compass" class="w-6"></i>
+          </a>
+          <a href="pages/about.html" class="btn btn-outline btn-lg px-10 border-primary/30 hover:bg-primary/10 rounded-full h-16 text-lg">
+            Our Philosophy
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODERN METRICS SECTION -->
+  <section class="py-24 bg-base-200/50">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <div class="max-w-2xl">
+          <span class="text-primary font-bold tracking-widest uppercase text-xs">Intelligence Layer</span>
+          <h2 class="text-4xl md:text-5xl font-black mt-2">Sovereign <span class="italic text-primary">Intelligence</span></h2>
+          <p class="text-base-content/60 mt-4">Real-time wealth monitoring powered by autonomous agents.</p>
+        </div>
+        <button class="btn btn-outline border-secondary text-secondary hover:bg-secondary hover:text-neutral-900 gap-2 px-8 rounded-full" onclick="window.intel.toggleIntelMode()">
+          <i data-lucide="zap" class="w-4"></i> Deep Intel Mode
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- DaisyUI Stats -->
+        <div class="lg:col-span-2 stats stats-vertical md:stats-horizontal shadow-2xl bg-neutral text-neutral-content border border-primary/10 clip-bevel p-4" id="stats-section">
+          <div class="stat">
+            <div class="stat-figure text-primary">
+              <i data-lucide="wallet" class="w-8 h-8"></i>
+            </div>
+            <div class="stat-title opacity-70">Total Wealth Managed</div>
+            <div id="stat-wealth-value" class="stat-value text-primary">₹12.8L</div>
+            <div id="stat-wealth-desc" class="stat-desc text-secondary font-bold">↗︎ 14% (2.1L) this month</div>
+          </div>
+          
+          <div class="stat">
+            <div class="stat-figure text-secondary">
+              <i data-lucide="pie-chart" class="w-8 h-8"></i>
+            </div>
+            <div class="stat-title opacity-70">Savings Efficiency</div>
+            <div id="stat-savings-value" class="stat-value text-secondary">84%</div>
+            <div class="stat-desc">
+              <progress id="stat-savings-progress" class="progress progress-secondary w-full mt-2" value="84" max="100"></progress>
+            </div>
+          </div>
+        </div>
+
+        <!-- Harness Trigger Area -->
+        <div id="harness-status-widget" class="card bg-gradient-to-br from-neutral to-base-300 border border-primary/20 shadow-xl cursor-pointer hover:scale-[1.02] transition-all group overflow-hidden" onclick="window.intel.toggleHarness()">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+            <i data-lucide="cpu" class="w-24 h-24 text-primary"></i>
+          </div>
+          <div class="card-body">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="flex gap-1">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse" style="animation-delay: 0.2s"></span>
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse" style="animation-delay: 0.4s"></span>
+              </div>
+              <span class="text-xs font-black tracking-widest text-primary uppercase">Wealth Harness: Ready</span>
+            </div>
+            <h3 class="text-xl font-bold">Activate Deep Intel</h3>
+            <p class="text-sm opacity-60">Synchronize with swarm intelligence to discover hidden wealth patterns.</p>
+            <div class="card-actions justify-end mt-4">
+              <span class="text-[10px] font-mono opacity-40">PRESS ALT+I</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Scraped Intelligence Feed (ScrapeGraphAI Powered) -->
+  <section class="py-24 overflow-hidden">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-[1px] flex-grow bg-primary/20"></div>
+        <div class="px-4 py-1 rounded-full border border-primary/30 text-[10px] font-bold text-primary uppercase tracking-widest">ScrapeGraphAI Active</div>
+        <div class="h-[1px] flex-grow bg-primary/20"></div>
+      </div>
+      
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-black">Harvested <span class="text-primary">Intelligence</span></h2>
+        <p class="text-base-content/60 mt-4 max-w-2xl mx-auto">Real-time financial nodes synthesized from global web sources via autonomous browser agents.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="market-intel-grid">
+        <!-- Skeletons while loading -->
+        <div class="card bg-base-200 h-64 animate-pulse opacity-50 border border-primary/5"></div>
+        <div class="card bg-base-200 h-64 animate-pulse opacity-50 border border-primary/5"></div>
+        <div class="card bg-base-200 h-64 animate-pulse opacity-50 border border-primary/5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDER STACK SECTION -->
+  <section id="builder-stack" class="py-24 bg-neutral text-neutral-content relative overflow-hidden">
+    <!-- Abstract Patterns -->
+    <div class="absolute inset-0 opacity-5">
+      <div class="grid grid-cols-12 h-full">
+        <div class="border-r border-white h-full"></div>
+        <div class="border-r border-white h-full"></div>
+        <div class="border-r border-white h-full"></div>
+        <div class="border-r border-white h-full"></div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="flex flex-col lg:flex-row gap-16">
+        <div class="lg:w-1/3">
+          <span class="badge badge-primary font-bold p-3">Codex Stack</span>
+          <h2 class="text-4xl md:text-5xl font-black mt-6 mb-8 leading-tight">How We <br><span class="text-primary italic">Ship</span></h2>
+          <p class="opacity-70 leading-relaxed">The local toolchain is part of our product story. We specify features, rebuild design artifacts, and harvest intelligence through an integrated agentic loop.</p>
+          
+          <div class="mt-12 p-6 bg-base-300/30 border border-primary/10 rounded-2xl">
+            <h4 class="font-bold text-primary mb-2">Sync Protocol</h4>
+            <p class="text-xs opacity-60 mb-4">Last synchronization with local workspace:</p>
+            <div class="flex items-center gap-2">
+              <span class="flex h-2 w-2 rounded-full bg-success"></span>
+              <span id="toolchain-generated-at" class="text-[10px] font-mono opacity-80 uppercase tracking-widest">Waiting for data...</span>
+            </div>
+            <div class="mt-6">
+              <code class="px-3 py-2 bg-black rounded text-primary text-xs font-mono">site-toolchain-sync</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:w-2/3">
+          <div class="toolchain-summary" id="toolchain-summary">
+            <div class="glass-card"><p>Syncing local builder status...</p></div>
+          </div>
+
+          <div class="my-16">
+            <h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+              <i data-lucide="git-merge" class="text-primary"></i>
+              Work Protocol
+            </h3>
+            <ul id="toolchain-pipeline" class="steps steps-vertical lg:steps-horizontal w-full">
+              <!-- Dynamic Injection -->
+            </ul>
+          </div>
+
+          <div class="toolchain-grid" id="toolchain-grid">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <!-- Dynamic Injection -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET RULES SECTION (Bento Grid) -->
+  <section id="rules" class="py-32 bg-base-100 relative">
+    <div class="container mx-auto px-4 text-center mb-20 reveal">
+      <h2 class="text-4xl md:text-6xl font-black">The Golden <span class="italic text-primary">Rules</span></h2>
+      <p class="text-base-content/60 mt-6 max-w-xl mx-auto">Mastering wealth starts with disciplined allocation. Follow the 50/30/20 framework.</p>
+    </div>
+
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-6 reveal">
+      <!-- 50% Needs -->
+      <div class="card bg-base-200 border border-primary/5 hover:border-primary/20 transition-all md:col-span-2">
+        <div class="card-body">
+          <div class="w-16 h-16 mb-4">
+            <img src="assets/images/3d-money-bag.png" alt="Needs" class="w-full h-full object-contain">
+          </div>
+          <h3 class="card-title text-2xl font-bold">50% Needs</h3>
+          <p class="opacity-70">The essential foundations: rent, food, and bills. The core of your financial security. Data shows that 60% of stress comes from unmanaged essentials.</p>
+          <div class="card-actions mt-4">
+            <div class="badge badge-outline opacity-50 uppercase text-[10px] font-bold">Foundation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 30% Wants -->
+      <div class="card bg-base-200 border border-primary/5 hover:border-primary/20 transition-all md:col-span-2">
+        <div class="card-body">
+          <div class="w-16 h-16 mb-4">
+            <img src="assets/images/3d-heart.png" alt="Wants" class="w-full h-full object-contain">
+          </div>
+          <h3 class="card-title text-2xl font-bold">30% Wants</h3>
+          <p class="opacity-70">Lifestyle and leisure. Improving the quality of your life today, responsibly. Because wealth is not just about the future.</p>
+          <div class="card-actions mt-4">
+            <div class="badge badge-outline opacity-50 uppercase text-[10px] font-bold">Lifestyle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20% Savings -->
+      <div class="card bg-primary text-neutral-900 md:col-span-4 lg:col-span-4 overflow-hidden relative group">
+        <div class="absolute right-0 top-0 opacity-10 scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-700">
+           <i data-lucide="trending-up" class="w-64 h-64"></i>
+        </div>
+        <div class="card-body flex-row items-center gap-8 py-10">
+          <div class="hidden sm:block w-32 h-32">
+            <img src="assets/images/3d-growth-chart.png" alt="Savings" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <h3 class="card-title text-3xl font-black">20% Savings & Investment</h3>
+            <p class="font-medium max-w-2xl">Investments and security. This is your engine for future freedom. Compounding rewards the patient and the consistent.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES SECTION -->
+  <section id="categories" class="py-24 bg-base-200/30">
+    <div class="container mx-auto px-4 text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-black">Tailored for <span class="text-primary italic">Your Journey</span></h2>
+    </div>
+    
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+      <a href="pages/student.html" class="group card bg-base-100 shadow-xl border border-primary/5 hover:border-primary/30 transition-all overflow-hidden">
+        <figure class="bg-primary/5 p-8 group-hover:bg-primary/10 transition-colors">
+          <img src="assets/images/student-doodle.png" alt="Student Path" class="w-32 h-32 object-contain clip-bevel">
+        </figure>
+        <div class="card-body p-6">
+          <h3 class="card-title font-bold">Scholar's Path</h3>
+          <p class="text-sm opacity-60">Smart budgeting for education and simplified student life.</p>
+        </div>
+      </a>
+
+      <a href="pages/housewife.html" class="group card bg-base-100 shadow-xl border border-secondary/5 hover:border-secondary/30 transition-all overflow-hidden">
+        <figure class="bg-secondary/5 p-8 group-hover:bg-secondary/10 transition-colors">
+          <img src="assets/images/housewife-doodle.png" alt="Housewife Path" class="w-32 h-32 object-contain clip-bevel">
+        </figure>
+        <div class="card-body p-6">
+          <h3 class="card-title font-bold">Home Executive</h3>
+          <p class="text-sm opacity-60">Managing the household treasury with precision and care.</p>
+        </div>
+      </a>
+
+      <a href="pages/businessman.html" class="group card bg-base-100 shadow-xl border border-primary/5 hover:border-primary/30 transition-all overflow-hidden">
+        <figure class="bg-neutral p-8 group-hover:bg-neutral/80 transition-colors">
+          <img src="assets/images/businessman-doodle.png" alt="Entrepreneur Path" class="w-32 h-32 object-contain filter invert">
+        </figure>
+        <div class="card-body p-6">
+          <h3 class="card-title font-bold">Entrepreneur</h3>
+          <p class="text-sm opacity-60">Advanced tools for scaling business growth and cashflow.</p>
+        </div>
+      </a>
+
+      <a href="pages/employee.html" class="group card bg-base-100 shadow-xl border border-primary/5 hover:border-primary/30 transition-all overflow-hidden">
+        <figure class="bg-base-300 p-8 group-hover:bg-base-200 transition-colors">
+          <img src="assets/images/employee-doodle.png" alt="Employee Path" class="w-32 h-32 object-contain">
+        </figure>
+        <div class="card-body p-6">
+          <h3 class="card-title font-bold">Professional</h3>
+          <p class="text-sm opacity-60">Optimizing retirement, tax, and consistent career wealth.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODERN FOOTER -->
+<footer class="footer p-10 bg-neutral text-neutral-content border-t border-primary/10">
+  <aside>
+    <img src="assets/images/logo.png" alt="Chota Sahukaar" class="w-12 h-12 mb-4">
+    <p class="font-bold text-xl text-primary">Chota Sahukaar</p> 
+    <p class="max-w-xs opacity-60">Premium financial literacy and wealth management portal. Building discipline, one coin at a time.</p>
+    <p class="text-[10px] mt-4 tracking-widest uppercase opacity-40">© 2026 Crafted in India with Sovereign AI</p>
+  </aside> 
+  <nav>
+    <h6 class="footer-title opacity-100 text-primary">Portals</h6> 
+    <a href="pages/tools.html" class="link link-hover">Intelligence Hub</a>
+    <a href="pages/savings.html" class="link link-hover">Strategy Center</a>
+    <a href="pages/roadmap.html" class="link link-hover">Financial Roadmap</a>
+    <a href="pages/sitemap.html" class="link link-hover">Site Blueprint</a>
+  </nav> 
+  <nav>
+    <h6 class="footer-title opacity-100 text-primary">Resources</h6> 
+    <a href="pages/about.html" class="link link-hover">About Mission</a>
+    <a href="pages/login.html" class="link link-hover">User Account</a>
+    <a href="#" class="link link-hover">Privacy Policy</a>
+    <a href="#" class="link link-hover">Terms of Service</a>
+  </nav> 
+  <nav>
+    <h6 class="footer-title opacity-100 text-primary">Connect</h6> 
+    <div class="grid grid-flow-col gap-4">
+      <a class="btn btn-ghost btn-circle btn-sm"><i data-lucide="twitter" class="w-5"></i></a> 
+      <a class="btn btn-ghost btn-circle btn-sm"><i data-lucide="linkedin" class="w-5"></i></a> 
+      <a class="btn btn-ghost btn-circle btn-sm"><i data-lucide="github" class="w-5"></i></a>
+    </div>
+  </nav>
+</footer>
+
+<!-- BACK TO TOP -->
+<div id="back-to-top" class="btn btn-primary btn-circle fixed bottom-8 right-8 z-50 opacity-0 pointer-events-none transition-all shadow-2xl">
+  <i data-lucide="arrow-up" class="w-6 h-6"></i>
+</div>
+
+<!-- SCRIPTS -->
+<script src="assets/js/logout.js" defer></script>
+<script src="assets/js/nav.js" defer></script>
+</body>
+</html>

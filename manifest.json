@@ -1,0 +1,21 @@
+{
+  "name": "Chota Sahukaar",
+  "short_name": "Sahukaar",
+  "description": "Premium Financial Management & Literacy Portal",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#001e1d",
+  "theme_color": "#006064",
+  "icons": [
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

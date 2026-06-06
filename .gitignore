@@ -1,0 +1,32 @@
+# Chota Sahukaar Environment Gitignore
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Agentic / Orchestration
+.gemini-flow/logs/
+.gemini-flow/sessions/
+.gemini-flow/memory/
+.gemini/memory/
+.gemini/tasks/
+.specify/memory/
+.specify/tasks/
+
+# Environment
+.env
+*.local
+
+# Tools
+tools/bin/
+tools/Scrapegraph-ai/.venv/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+# Open Design Quickstart Guide (v0.6.0)
+
+## Environment Requirements
+- Node.js: ~24
+- pnpm: ~10.33.2 (Corepack enabled)
+- OS: Windows (Native/WSL2), macOS, Linux
+
+## Key Commands
+- `pnpm tools-dev`: Start daemon + web + desktop
+- `pnpm tools-dev status`: Check runtime health
+- `pnpm tools-dev restart`: Restart all services
+
+## Agent Orchestration
+Agents are injected with the following environment context:
+- `OD_BIN`: Path to daemon CLI
+- `OD_DAEMON_URL`: Local daemon endpoint
+- `OD_PROJECT_DIR`: Active workspace directory
+
+## Design & UX Standards
+- **Laws of UX**: Generated UIs must respect working memory limits.
+- **Typography Hierarchy**: Adherence to the editorial scale.
+- **71 Design Systems**: Including BMW M, Slack, Cisco, etc.
+- **57 Design Skills**: Ranging from dashboards to pitch books.
+
+## Troubleshooting
+- **ABI Mismatch**: Run `pnpm install` or `pnpm --filter @open-design/daemon rebuild better-sqlite3`.
+- **No agents found**: Ensure `claude`, `codex`, or `gemini` are in your PATH.
+- **OD_BIN missing**: Rebuild the daemon CLI.
